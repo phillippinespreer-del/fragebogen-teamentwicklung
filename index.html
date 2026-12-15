@@ -121,6 +121,8 @@ const Q4 = [
  ['Wirkung bei unserer Führungskraft','Unsere Führungskraft erlebt uns drei als abgestimmtes Team.'],
  ['Wirkung in der Organisation','Im Rest des Unternehmens wird der Sales-Bereich als klar geführt wahrgenommen.']
 ];
+const Q5A = ['Eine gemeinsame Entscheidung','Ein Termin mit den Direktoren','Ein Engpass oder eine Krise','Ein Projekt oder Event','Ein Gespräch zu dritt','Etwas anderes'];
+const Q5B = ['Wir waren gut vorbereitet','Es war klar, wer entscheidet','Wir haben uns bewusst Zeit genommen','Wir hatten dasselbe Ziel vor Augen','Jede und jeder hat die eigene Stärke eingebracht','Wir haben direkt miteinander gesprochen statt im Chat','Druck von außen hat uns zusammengebracht','Wir haben offen widersprochen und es trotzdem gut gelöst'];
 const Q7 = [
  'Ich bin viel unterwegs und meist nur am Handy.',
  'Es gibt keinen festen Anlass, also vergesse ich es.',
@@ -136,10 +138,10 @@ const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt en
 
 /* ===== Zustand ===== */
 let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
- q4:Array(8).fill(null),q4w:[],q5:'',q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
+ q4:Array(8).fill(null),q4w:[],q5:{art:null,was:'',anders:[],andersText:'',oefter:''},q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
  q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
 try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<8)S.q4.push(null);}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<8)S.q4.push(null);if(typeof S.q5==='string')S.q5={art:null,was:S.q5,anders:[],andersText:'',oefter:''};}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=0;
 
@@ -227,10 +229,22 @@ add({id:'q4',render:()=>`
 add({id:'q5',render:()=>`
  <p class="eyebrow">Frage 5</p>
  <h2>Denk an einen Moment in den letzten Monaten, in dem es zu dritt richtig gut lief.</h2>
- <p class="hint">Was war da anders als sonst? Je konkreter, desto besser: Wann war das, was habt ihr gemacht?</p>
- <textarea id="a" style="min-height:160px">${esc(S.q5)}</textarea><p class="err" id="err"></p>`,
- bind:()=>{$('a').oninput=e=>{S.q5=e.target.value;save()}},
- valid:()=>S.q5.trim()?'':'Bitte schreib ein paar Stichpunkte.'});
+ <p class="hint">Nimm dir kurz Zeit, bis dir ein konkreter Moment einfällt. Es muss nichts Großes sein.</p>
+ <label class="f">Was für ein Moment war das?</label>
+ <div class="seg" style="margin-bottom:6px">${Q5A.map((t,i)=>`<button type="button" class="${S.q5.art===i?'on':''}" data-a="${i}" aria-pressed="${S.q5.art===i}" style="flex:1 1 45%">${esc(t)}</button>`).join('')}</div>
+ <label class="f" for="w">Was ist passiert? Wann war das, worum ging es, wer hat was getan?</label>
+ <textarea id="w" placeholder="z. B. Im Oktober mussten wir kurzfristig entscheiden, ob … eine hat …, einer hat …, und am Ende …">${esc(S.q5.was)}</textarea>
+ <label class="f">Was war da anders als sonst?</label>
+ <p class="small" style="margin:0 0 8px">Kreuz an, was passt, gern mehreres.</p>
+ ${Q5B.map((t,i)=>`<label class="check ${S.q5.anders.includes(i)?'on':''}"><input type="checkbox" data-b="${i}" ${S.q5.anders.includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}
+ <input type="text" id="at" placeholder="Etwas anderes …" value="${esc(S.q5.andersText)}">
+ <label class="f" for="o">Was davon würdest du gern öfter haben?</label>
+ <textarea id="o" style="min-height:70px">${esc(S.q5.oefter)}</textarea>
+ <p class="err" id="err"></p>`,
+ bind:()=>{document.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{S.q5.art=+b.dataset.a;save();rerender();});
+  document.querySelectorAll('input[data-b]').forEach(c=>c.onchange=()=>{const i=+c.dataset.b;S.q5.anders=c.checked?[...new Set([...S.q5.anders,i])]:S.q5.anders.filter(x=>x!==i);save();rerender();});
+  $('w').oninput=e=>{S.q5.was=e.target.value;save()};$('at').oninput=e=>{S.q5.andersText=e.target.value;save()};$('o').oninput=e=>{S.q5.oefter=e.target.value;save()};},
+ valid:()=>{if(!S.q5.was.trim())return 'Bitte beschreib den Moment in ein paar Sätzen.';if(!S.q5.anders.length&&!S.q5.andersText.trim())return 'Bitte kreuz an, was anders war, oder schreib es in das Feld.';return '';}});
 
 add({id:'q6',render:()=>`
  <p class="eyebrow">Frage 6</p>
@@ -318,7 +332,7 @@ function payload(){
  return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
   q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
   q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
-  q5:S.q5,q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
+  q5:{art:S.q5.art===null?null:Q5A[S.q5.art],was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
   q8:Object.fromEntries(Q8C.map((c,i)=>[c,S.q8[i].filter(t=>t.trim())])),q9:{stunden:+S.q9.stunden,sinnvoll_prozent:S.q9.sinnvoll},
   gesendet:new Date().toISOString()};
 }
