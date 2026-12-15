@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragebogen vor dem Workshop</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--mid:#1B1845;--vio:#7A47FF;--viod:#5A2EE0;--vioh:#9D72FF;--fl:#EFEAFB;--bd:#E7E1F4;--lil:#837C99;--bg:#F5F2FB;--warn:#B4235A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--mid);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 120px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lil);padding:6px 0 14px;border-bottom:1px solid var(--bd)}
+.bar{height:4px;background:var(--bd);border-radius:2px;margin:14px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vio);width:0;transition:width .3s}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--vio);font-weight:600;margin:0 0 10px}
+h1{font-size:30px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:23px;line-height:1.25;margin:0 0 10px;letter-spacing:-.005em}
+.lead{font-family:'IBM Plex Serif',Georgia,serif;font-size:18px;line-height:1.5;margin:0 0 18px}
+p{line-height:1.55;margin:0 0 12px}
+.hint{font-size:14px;color:var(--lil);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:16px 16px 14px;margin:0 0 12px}
+.card .t{font-weight:500;margin:0 0 12px;line-height:1.45}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:52px;min-height:44px;border:1px solid var(--bd);background:#fff;border-radius:8px;font:inherit;font-size:15px;color:var(--mid);cursor:pointer;padding:8px 6px}
+.seg button:hover:not(:disabled){border-color:var(--vioh)}
+.seg button.on{background:var(--vio);border-color:var(--vio);color:#fff;font-weight:600}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.scale-l{display:flex;justify-content:space-between;font-size:12px;color:var(--lil);margin-top:6px}
+.counter{position:sticky;top:0;z-index:5;background:var(--fl);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.counter b{color:var(--viod)}
+textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--mid);border:1px solid var(--bd);border-radius:8px;padding:12px;background:#fff}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{outline:2px solid var(--vioh);outline-offset:1px;border-color:var(--vioh)}
+label.f{display:block;font-weight:500;margin:14px 0 6px}
+.check{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:13px 14px;margin:0 0 8px;cursor:pointer;line-height:1.4}
+.check input{width:20px;height:20px;accent-color:var(--vio);flex:0 0 auto;margin:0}
+.check.on{border-color:var(--vio);background:var(--fl)}
+.rng{display:flex;align-items:center;gap:14px}
+.rng input[type=range]{flex:1;accent-color:var(--vio);height:30px}
+.rng output{min-width:44px;text-align:center;font-weight:700;font-size:20px;color:var(--viod)}
+.rng output.empty{color:var(--lil);font-weight:400}
+.star{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;color:var(--mid);cursor:pointer;margin-top:10px}
+.star.on{background:var(--mid);border-color:var(--mid);color:#fff}
+.star:disabled{opacity:.35;cursor:not-allowed}
+.box{background:var(--fl);border:1px solid var(--bd);border-radius:8px;padding:16px;margin:0 0 16px}
+.dark{background:var(--mid);color:#fff;border-radius:8px;padding:18px;margin:0 0 16px}
+.dark .eyebrow{color:#ABA2C4}
+.col{margin:0 0 18px}
+.col h3{font-size:15px;margin:0 0 8px}
+.col input{margin:0 0 6px}
+.err{color:var(--warn);font-size:14px;margin:10px 0 0;min-height:20px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(245,242,251,.96);border-top:1px solid var(--bd);backdrop-filter:blur(6px)}
+nav .in{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;gap:10px}
+.btn{font:inherit;font-weight:600;font-size:16px;border-radius:8px;padding:12px 22px;cursor:pointer;border:1px solid var(--vio);min-height:46px}
+.btn.p{background:var(--vio);color:#fff}
+.btn.s{background:#fff;color:var(--viod);border-color:var(--bd)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hide{visibility:hidden}
+ol.num{list-style:none;padding:0;margin:0 0 16px;counter-reset:n}
+ol.num li{counter-increment:n;display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--bd);line-height:1.45}
+ol.num li:before{content:counter(n,decimal-leading-zero);color:var(--vio);font-weight:700}
+.small{font-size:13px;color:var(--lil)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){h1{font-size:25px}h2{font-size:20px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>Fragebogen vor dem Workshop</span><span id="step"></span></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="screen" aria-live="polite"></main>
+</div>
+<nav><div class="in"><button class="btn s" id="back">Zurück</button><button class="btn p" id="next">Weiter</button></div></nav>
+
+<script>
+/* ===== Konfiguration: Google-Formular ===== */
+const FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSeiiZ8G8MPZE9XZnukA87ryfAsq2EVuCSu1PrI86TJvJaE7xw/formResponse',          // z. B. https://docs.google.com/forms/d/e/XXXX/formResponse
+  name: 'entry.1070767507',            // entry.xxxxx
+  answers: 'entry.2132120220',         // entry.xxxxx
+  version: 'entry.1128187973'          // entry.xxxxx
+};
+const VERSION = 'v8-2026-12-15';
+const KEY = 'fb-team-v8';
+
+/* ===== Inhalte ===== */
+const Q1 = [
+ 'Ich arbeite am liebsten eigenständig und denke Dinge erst allein durch.',
+ 'Neue Ideen und Themen geben mir Energie.',
+ 'Ein persönliches Gespräch zwischendurch ist mir so wichtig wie die Sachthemen.',
+ 'Ich plane lieber gründlich voraus, als zu improvisieren.',
+ 'Ich entscheide lieber schnell und passe unterwegs an.',
+ 'Bevor ich etwas ändere, will ich verstehen, warum es bisher so lief.',
+ 'Für ein gutes Miteinander nehme ich in Kauf, dass Dinge länger dauern.',
+ 'In Diskussionen zählen für mich Argumente mehr als Stimmungen.',
+ 'Bewährte Abläufe ändere ich nur, wenn es einen guten Grund gibt.',
+ 'Feste Routinen werden mir schnell zu eng.',
+ 'In meinem Bereich entscheide ich lieber allein, als vorher alle einzubinden.',
+ 'Wenn es zwischen uns knirscht, fällt mir konzentriertes Arbeiten schwer.'
+];
+const POLE = ['Distanz','Wechsel','Naehe','Dauer','Wechsel','Dauer','Naehe','Distanz','Dauer','Wechsel','Distanz','Naehe'];
+const Q2 = [
+ ['Hinterfragen','das Bestehende infrage stellen, das größere Bild sehen'],
+ ['Erfinden','neue Ideen und Lösungen entwickeln'],
+ ['Bewerten','Ideen prüfen, einschätzen, was trägt'],
+ ['Mobilisieren','andere überzeugen und in Bewegung bringen'],
+ ['Ermöglichen','auf Anfragen anderer eingehen und ihnen den Weg ebnen'],
+ ['Durchziehen','dranbleiben und zu Ende bringen']
+];
+const Q2O = [['E','Gibt mir Energie'],['N','Kann ich, neutral'],['K','Kostet mich Kraft']];
+const Q4 = [
+ ['Gemeinsame Richtung','Wir drei würden die wichtigsten gemeinsamen Ziele für 2027 gleich benennen.'],
+ ['Klare Zuständigkeiten','Klar ist, wer welches Thema verantwortet und wer wann mitentscheidet.'],
+ ['Verlässlichkeit','Was wir untereinander zusagen, wird eingehalten.'],
+ ['Offenheit','Ich kann Bedenken, Fehler und Widerspruch offen ansprechen, ohne dass es mir schadet.'],
+ ['Rückhalt von außen','Wir bekommen von außen die Informationen, Entscheidungen und Unterstützung, die wir brauchen.'],
+ ['Wirkung','Die Direktoren und ihre Teams merken, dass wir drei gut zusammenarbeiten.']
+];
+const Q7 = [
+ 'Ich bin viel unterwegs und meist nur am Handy.',
+ 'Es gibt keinen festen Anlass, also vergesse ich es.',
+ 'Es gibt zu viele Kanäle, ich weiß nicht, wo was steht.',
+ 'Zu viel Text, ich finde das Relevante nicht schnell.',
+ 'Pflegen kostet Zeit, die ich nicht habe.',
+ 'Es ist unklar, wer was einträgt.',
+ 'Ich kläre Dinge lieber direkt im Gespräch.',
+ 'Ich sehe bisher keinen Nutzen gegenüber dem Chat.'
+];
+const Q7W = ['Täglich kurz','Einmal pro Woche zu einem festen Zeitpunkt','Vor gemeinsamen Terminen','Nur, wenn mich jemand direkt darauf hinweist'];
+const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt entscheiden','Liegt bei uns, gehört aber eigentlich woandershin'];
+
+/* ===== Zustand ===== */
+let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
+ q4:Array(6).fill(null),q4w:[],q5:'',q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
+ q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1)S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cur=0;
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ===== Bildschirme ===== */
+const screens=[];
+const add=(o)=>screens.push(o);
+
+add({id:'start',render:()=>`
+ <p class="eyebrow">Workshop am 25. Januar</p>
+ <h1>Schön, dass du dir die Zeit nimmst.</h1>
+ <p class="lead">Danke für eure Offenheit in den Interviews. Dieser Fragebogen fragt nicht noch einmal dasselbe. Er geht dorthin, wo die Interviews nicht hinkamen: wie du im Alltag konkret arbeitest, und was ihr für den Workshop-Tag mitbringt.</p>
+ <ol class="num">
+  <li>Etwa 20 Minuten, 9 Fragen in drei Teilen. Es gibt keine richtigen oder falschen Antworten, Stichpunkte reichen.</li>
+  <li>Bitte bis zum 12. Januar 2027 abschicken.</li>
+  <li>Du kannst jederzeit pausieren. Dein Zwischenstand bleibt in diesem Browser gespeichert.</li>
+ </ol>
+ <div class="box"><p style="margin:0 0 8px"><b>Wer sieht was</b></p>
+ <p style="margin:0 0 8px">Teil 1 nutzen wir im Workshop gemeinsam, er ist die Grundlage für eure Stärken-Profile. Teil 2 zeige ich ohne Namen, als Spannbreite eurer Einschätzungen. Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch. Teil 3 ist Arbeitsmaterial für den Tag.</p>
+ <p class="small" style="margin:0">Deine Antworten gehen direkt an mich und werden in einem Google-Formular in meinem Konto gespeichert. Ich nutze sie nur für unseren Workshop.</p></div>
+ <label class="f" for="nm">Dein Vorname</label>
+ <input type="text" id="nm" autocomplete="given-name" value="${esc(S.name)}">
+ <p class="err" id="err"></p>`,
+ bind:()=>{$('nm').oninput=e=>{S.name=e.target.value;save();}},
+ valid:()=>S.name.trim()?'':'Bitte trag deinen Vornamen ein.'});
+
+add({id:'t1',render:()=>`
+ <p class="eyebrow">Teil 1 von 3</p><h1>Wie ich arbeite</h1>
+ <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus und bringe sie als gemeinsame Landkarte in den Workshop mit.</p>
+ <p>Sie zeigt, wo ihr euch ähnelt und wo ihr euch ergänzt. Keine Ausrichtung ist besser als eine andere.</p>`});
+
+const fours=()=>S.q1.filter(v=>v===4).length;
+[[0,4],[4,8],[8,12]].forEach(([a,b],pi)=>add({id:'q1'+pi,render:()=>`
+ <p class="eyebrow">Frage 1 · Seite ${pi+1} von 3</p>
+ <h2>Wie sehr trifft das auf dich zu?</h2>
+ <p class="hint">Denk an deinen Arbeitsalltag, nicht an dein Ideal. 1 = trifft kaum zu, 4 = trifft voll zu.</p>
+ <div class="counter" id="c4">Die 4 darfst du höchstens viermal vergeben. Vergeben: <b>${fours()} von 4</b></div>
+ ${Q1.slice(a,b).map((t,k)=>{const i=a+k;return `<div class="card"><p class="t">${esc(t)}</p><div class="seg" role="radiogroup" aria-label="${esc(t)}">${[1,2,3,4].map(v=>`<button type="button" data-i="${i}" data-v="${v}" class="${S.q1[i]===v?'on':''}" ${v===4&&S.q1[i]!==4&&fours()>=4?'disabled':''} aria-pressed="${S.q1[i]===v}">${v}</button>`).join('')}</div><div class="scale-l"><span>trifft kaum zu</span><span>trifft voll zu</span></div></div>`}).join('')}
+ <p class="err" id="err"></p>`,
+ bind:()=>document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,v=+b.dataset.v;S.q1[i]=v;save();rerender();}),
+ valid:()=>S.q1.slice(a,b).some(v=>v===null)?'Bitte beantworte alle Aussagen auf dieser Seite.':''}));
+
+add({id:'q2',render:()=>{const cE=S.q2.filter(v=>v==='E').length,cK=S.q2.filter(v=>v==='K').length;return `
+ <p class="eyebrow">Frage 2</p>
+ <h2>Welche Arbeitsphasen geben dir Energie?</h2>
+ <p class="hint">Jede Aufgabe durchläuft diese sechs Phasen. Wähle pro Phase, was für dich zutrifft. Mindestens zweimal „gibt mir Energie“ und mindestens zweimal „kostet mich Kraft“.</p>
+ <div class="counter">Energie: <b>${cE}</b> (mind. 2) · Kraft: <b>${cK}</b> (mind. 2)</div>
+ ${Q2.map((p,i)=>`<div class="card"><p class="t"><b>${p[0]}:</b> ${esc(p[1])}</p><div class="seg">${Q2O.map(o=>`<button type="button" data-i="${i}" data-v="${o[0]}" class="${S.q2[i]===o[0]?'on':''}" aria-pressed="${S.q2[i]===o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}
+ <p class="err" id="err"></p>`},
+ bind:()=>document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.q2[+b.dataset.i]=b.dataset.v;save();rerender();}),
+ valid:()=>{if(S.q2.some(v=>v===null))return 'Bitte wähle für jede Phase eine Antwort.';if(S.q2.filter(v=>v==='E').length<2)return 'Bitte wähle mindestens zweimal „gibt mir Energie“.';if(S.q2.filter(v=>v==='K').length<2)return 'Bitte wähle mindestens zweimal „kostet mich Kraft“.';return '';}});
+
+add({id:'q3',render:()=>`
+ <p class="eyebrow">Frage 3</p>
+ <h2>Wenn es eng wird</h2>
+ <p class="hint">Stichpunkte reichen.</p>
+ <label class="f" for="a">Woran merken die anderen beiden, dass du unter Druck bist?</label><textarea id="a">${esc(S.q3.zeichen)}</textarea>
+ <label class="f" for="b">Was hilft dir dann?</label><textarea id="b">${esc(S.q3.hilft)}</textarea>
+ <label class="f" for="c">Und was macht es schlimmer?</label><textarea id="c">${esc(S.q3.schlimmer)}</textarea>
+ <p class="err" id="err"></p>`,
+ bind:()=>{$('a').oninput=e=>{S.q3.zeichen=e.target.value;save()};$('b').oninput=e=>{S.q3.hilft=e.target.value;save()};$('c').oninput=e=>{S.q3.schlimmer=e.target.value;save()};},
+ valid:()=>(S.q3.zeichen.trim()||S.q3.hilft.trim())?'':'Bitte schreib zumindest zu einer der ersten beiden Fragen etwas.'});
+
+add({id:'t2',render:()=>`
+ <p class="eyebrow">Teil 2 von 3</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
+ <p class="lead">Diese Antworten zeige ich ohne Namen, als Spannbreite eurer Einschätzungen.</p>
+ <p>Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>`});
+
+add({id:'q4',render:()=>`
+ <p class="eyebrow">Frage 4</p>
+ <h2>Was zeichnet wirksame Führungsteams aus?</h2>
+ <p class="hint">Wie gut trifft das heute auf euch drei zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
+ <div class="counter">Als wichtig markiert: <b>${S.q4w.length} von 2</b></div>
+ ${Q4.map((m,i)=>`<div class="card"><p class="t"><b>${m[0]}.</b> ${esc(m[1])}</p>
+  <div class="rng"><input type="range" min="1" max="10" step="1" value="${S.q4[i]??5}" data-i="${i}" aria-label="${esc(m[0])}"><output id="o${i}" class="${S.q4[i]===null?'empty':''}">${S.q4[i]??'–'}</output></div>
+  <div class="scale-l"><span>1 gar nicht</span><span>10 vollständig</span></div>
+  <button type="button" class="star ${S.q4w.includes(i)?'on':''}" data-i="${i}" ${!S.q4w.includes(i)&&S.q4w.length>=2?'disabled':''}>${S.q4w.includes(i)?'★ Wichtig':'☆ Als wichtig markieren'}</button></div>`).join('')}
+ <p class="err" id="err"></p>`,
+ bind:()=>{document.querySelectorAll('input[type=range]').forEach(r=>{const h=()=>{const i=+r.dataset.i;S.q4[i]=+r.value;const o=$('o'+i);o.textContent=r.value;o.classList.remove('empty');save();};r.oninput=h;r.onchange=h;});
+  document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.q4w=S.q4w.includes(i)?S.q4w.filter(x=>x!==i):[...S.q4w,i];save();rerender();});},
+ valid:()=>{if(S.q4.some(v=>v===null))return 'Bitte schieb jeden Regler einmal auf deinen Wert, auch wenn es die 5 ist.';if(S.q4w.length!==2)return 'Bitte markiere genau zwei Punkte als wichtig.';return '';}});
+
+add({id:'q5',render:()=>`
+ <p class="eyebrow">Frage 5</p>
+ <h2>Denk an einen Moment in den letzten Monaten, in dem es zu dritt richtig gut lief.</h2>
+ <p class="hint">Was war da anders als sonst? Je konkreter, desto besser: Wann war das, was habt ihr gemacht?</p>
+ <textarea id="a" style="min-height:160px">${esc(S.q5)}</textarea><p class="err" id="err"></p>`,
+ bind:()=>{$('a').oninput=e=>{S.q5=e.target.value;save()}},
+ valid:()=>S.q5.trim()?'':'Bitte schreib ein paar Stichpunkte.'});
+
+add({id:'q6',render:()=>`
+ <p class="eyebrow">Frage 6</p>
+ <h2>Woran würdest du im Alltag merken, dass du von den anderen beiden gut eingebunden bist?</h2>
+ <p class="hint">Gern je Person, so konkret wie möglich.</p>
+ <div class="two"><div><label class="f" for="p1">Person</label><input type="text" id="p1" value="${esc(S.q6.p1)}" placeholder="Vorname"></div><div></div></div>
+ <textarea id="a1">${esc(S.q6.a1)}</textarea>
+ <div class="two"><div><label class="f" for="p2">Person</label><input type="text" id="p2" value="${esc(S.q6.p2)}" placeholder="Vorname"></div><div></div></div>
+ <textarea id="a2">${esc(S.q6.a2)}</textarea>
+ <p class="small" style="margin-top:14px">Ich bringe deine Antwort im Workshop ein. Soll sie bei mir bleiben, setz hier ein Häkchen.</p>
+ <label class="check ${S.q6.nurIch?'on':''}"><input type="checkbox" id="ni" ${S.q6.nurIch?'checked':''}><span>Nur für Phillippine</span></label>
+ <p class="err" id="err"></p>`,
+ bind:()=>{['p1','a1','p2','a2'].forEach(k=>$(k).oninput=e=>{S.q6[k]=e.target.value;save()});$('ni').onchange=e=>{S.q6.nurIch=e.target.checked;save();rerender();};},
+ valid:()=>(S.q6.a1.trim()||S.q6.a2.trim())?'':'Bitte schreib zumindest zu einer Person etwas.'});
+
+add({id:'t3',render:()=>`
+ <p class="eyebrow">Teil 3 von 3</p><h1>Vorbereitung auf den 25. Januar</h1>
+ <div class="dark"><p class="eyebrow">Eine gemeinsame Arbeitsbasis</p>
+ <p style="margin:0">Bisher laufen eure Absprachen vor allem über den Teams-Chat und den Montags-Call. Am 25. Januar bauen wir gemeinsam eine Übersicht in Teams: ein Ort, an dem ihr eure Themen, den Stand und eure Entscheidungen festhaltet und eure gemeinsamen Termine vorbereitet. Sie soll so schlank sein, dass ihr sie auch in vollen Wochen pflegt. Damit sie diesmal wirklich genutzt wird, möchte ich verstehen, was das bisher verhindert hat.</p></div>`});
+
+add({id:'q7',render:()=>`
+ <p class="eyebrow">Frage 7</p>
+ <h2>Was hält dich im Alltag davon ab, Stände und Absprachen schriftlich festzuhalten oder bei den anderen nachzulesen?</h2>
+ <p class="hint">Kreuz alles an, was zutrifft.</p>
+ ${Q7.map((t,i)=>`<label class="check ${S.q7.includes(i)?'on':''}"><input type="checkbox" data-i="${i}" ${S.q7.includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}
+ <label class="f" for="and">Anderes</label><input type="text" id="and" value="${esc(S.q7andere)}">
+ <h2 style="margin-top:28px">Wann würdest du realistisch hineinschauen?</h2>
+ <p class="hint">Wähle eine Antwort.</p>
+ ${Q7W.map((t,i)=>`<label class="check ${S.q7wann===i?'on':''}"><input type="radio" name="w" data-i="${i}" ${S.q7wann===i?'checked':''}><span>${esc(t)}</span></label>`).join('')}
+ <p class="err" id="err"></p>`,
+ bind:()=>{document.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;S.q7=c.checked?[...new Set([...S.q7,i])]:S.q7.filter(x=>x!==i);save();rerender();});
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{S.q7wann=+r.dataset.i;save();rerender();});
+  $('and').oninput=e=>{S.q7andere=e.target.value;save()};},
+ valid:()=>{if(!S.q7.length&&!S.q7andere.trim())return 'Bitte kreuz mindestens eine Hürde an oder schreib eine eigene.';if(S.q7wann===null)return 'Bitte wähle, wann du realistisch hineinschauen würdest.';return '';}});
+
+add({id:'q8',render:()=>`
+ <p class="eyebrow">Frage 8</p>
+ <h2>Themen für 2027</h2>
+ <p class="hint">Nenne pro Bereich bis zu drei konkrete Themen oder Vorhaben, keine Oberbegriffe.</p>
+ ${Q8C.map((c,ci)=>`<div class="col card"><h3>${esc(c)}</h3>${[0,1,2].map(k=>`<input type="text" data-c="${ci}" data-k="${k}" value="${esc(S.q8[ci][k])}" placeholder="Thema ${k+1}" aria-label="${esc(c)}, Thema ${k+1}">`).join('')}</div>`).join('')}
+ <p class="err" id="err"></p>`,
+ bind:()=>document.querySelectorAll('input[data-c]').forEach(i=>i.oninput=()=>{S.q8[+i.dataset.c][+i.dataset.k]=i.value;save();}),
+ valid:()=>S.q8.flat().some(t=>t.trim())?'':'Bitte nenne mindestens ein Thema.'});
+
+add({id:'q9',render:()=>`
+ <p class="eyebrow">Frage 9</p>
+ <h2>Wie viele Stunden pro Woche gehen bei dir ungefähr in Abstimmung zu dritt?</h2>
+ <p class="hint">Meetings, Chat, Telefonate und Abstimmung über andere zusammen. Eine grobe Schätzung reicht.</p>
+ <label class="f" for="h">Stunden pro Woche</label>
+ <input type="number" id="h" min="0" max="60" step="0.5" inputmode="decimal" value="${esc(S.q9.stunden)}" style="max-width:160px">
+ <label class="f">Davon sinnvoll investiert</label>
+ <div class="card"><div class="rng"><input type="range" id="r" min="0" max="100" step="10" value="${S.q9.sinnvoll??50}" aria-label="Anteil sinnvoll in Prozent"><output id="ro" class="${S.q9.sinnvoll===null?'empty':''}">${S.q9.sinnvoll===null?'–':S.q9.sinnvoll+' %'}</output></div><div class="scale-l"><span>0 %</span><span>100 %</span></div></div>
+ <p class="err" id="err"></p>`,
+ bind:()=>{$('h').oninput=e=>{S.q9.stunden=e.target.value;save()};const r=$('r'),h=()=>{S.q9.sinnvoll=+r.value;$('ro').textContent=r.value+' %';$('ro').classList.remove('empty');save();};r.oninput=h;r.onchange=h;},
+ valid:()=>{if(S.q9.stunden===''||isNaN(+S.q9.stunden))return 'Bitte trag eine Stundenzahl ein.';if(S.q9.sinnvoll===null)return 'Bitte schieb den Regler auf deinen Wert.';return '';}});
+
+add({id:'end',render:()=>S.sent?`
+ <p class="eyebrow">Geschafft</p><h1>Danke dir.</h1>
+ <p class="lead">Deine Antworten sind bei mir angekommen. Ich freue mich auf den Tag mit euch.</p><p>Phillippine</p>`:`
+ <p class="eyebrow">Fast fertig</p><h1>Alles beantwortet.</h1>
+ <p class="lead">Mit „Abschicken“ gehen deine Antworten an mich. Vorher kannst du mit „Zurück“ alles noch einmal ansehen.</p>
+ <p class="err" id="err"></p>`});
+
+/* ===== Navigation ===== */
+function rerender(keepScroll=true){const y=window.scrollY;show(cur);if(keepScroll)window.scrollTo(0,y);}
+function show(i){
+ cur=i;const sc=screens[i];$('screen').innerHTML=sc.render();sc.bind&&sc.bind();
+ $('prog').style.width=(i/(screens.length-1)*100)+'%';
+ $('step').textContent=(i+1)+' / '+screens.length;
+ $('back').classList.toggle('hide',i===0||S.sent);
+ const last=i===screens.length-1;
+ $('next').textContent=last?(S.sent?'Gesendet':'Abschicken'):'Weiter';
+ $('next').disabled=last&&S.sent;
+}
+$('back').onclick=()=>{if(cur>0){show(cur-1);window.scrollTo(0,0);}};
+$('next').onclick=async()=>{
+ const sc=screens[cur];const m=sc.valid?sc.valid():'';
+ if(m){const e=$('err');if(e){e.textContent=m;e.scrollIntoView({block:'center',behavior:'smooth'});}return;}
+ if(cur<screens.length-1){show(cur+1);window.scrollTo(0,0);return;}
+ await submit();
+};
+
+function payload(){
+ const sums={Distanz:0,Naehe:0,Dauer:0,Wechsel:0};S.q1.forEach((v,i)=>sums[POLE[i]]+=v||0);
+ return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
+  q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
+  q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
+  q5:S.q5,q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
+  q8:Object.fromEntries(Q8C.map((c,i)=>[c,S.q8[i].filter(t=>t.trim())])),q9:{stunden:+S.q9.stunden,sinnvoll_prozent:S.q9.sinnvoll},
+  gesendet:new Date().toISOString()};
+}
+async function submit(){
+ const btn=$('next');btn.disabled=true;btn.textContent='Wird gesendet …';
+ const data=payload();
+ if(!FORM.action){console.log('Vorschau, nicht gesendet:',data);const e=$('err');e.textContent='Vorschau: Das Formular ist noch nicht verbunden, nichts wurde gesendet.';btn.disabled=false;btn.textContent='Abschicken';return;}
+ const p=new URLSearchParams();p.append(FORM.name,data.name);p.append(FORM.answers,JSON.stringify(data));p.append(FORM.version,VERSION);
+ try{await fetch(FORM.action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});
+  S.sent=true;save();show(cur);window.scrollTo(0,0);}
+ catch(err){const e=$('err');e.textContent='Das Senden hat nicht geklappt. Bitte prüf deine Internetverbindung und versuch es noch einmal.';btn.disabled=false;btn.textContent='Abschicken';}
+}
+show(S.sent?screens.length-1:0);
+</script>
+</body>
+</html>
