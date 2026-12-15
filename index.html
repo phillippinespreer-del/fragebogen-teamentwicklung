@@ -232,6 +232,7 @@ add({id:'q5',render:()=>`
  <p class="hint">Nimm dir kurz Zeit, bis dir ein konkreter Moment einfällt. Es muss nichts Großes sein.</p>
  <label class="f">Was für ein Moment war das?</label>
  <div class="seg" style="margin-bottom:6px">${Q5A.map((t,i)=>`<button type="button" class="${S.q5.art===i?'on':''}" data-a="${i}" aria-pressed="${S.q5.art===i}" style="flex:1 1 45%">${esc(t)}</button>`).join('')}</div>
+ ${S.q5.art===5?`<input type="text" id="art" placeholder="Was für ein Moment war es?" value="${esc(S.q5.artText||'')}" style="margin-bottom:4px">`:''}
  <label class="f" for="w">Was ist passiert? Wann war das, worum ging es, wer hat was getan?</label>
  <textarea id="w" placeholder="z. B. Im Oktober mussten wir kurzfristig entscheiden, ob … eine hat …, einer hat …, und am Ende …">${esc(S.q5.was)}</textarea>
  <label class="f">Was war da anders als sonst?</label>
@@ -241,9 +242,9 @@ add({id:'q5',render:()=>`
  <label class="f" for="o">Was davon würdest du gern öfter haben?</label>
  <textarea id="o" style="min-height:70px">${esc(S.q5.oefter)}</textarea>
  <p class="err" id="err"></p>`,
- bind:()=>{document.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{S.q5.art=+b.dataset.a;save();rerender();});
+ bind:()=>{document.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{S.q5.art=+b.dataset.a;save();rerender();if(S.q5.art===5&&$('art'))$('art').focus();});
   document.querySelectorAll('input[data-b]').forEach(c=>c.onchange=()=>{const i=+c.dataset.b;S.q5.anders=c.checked?[...new Set([...S.q5.anders,i])]:S.q5.anders.filter(x=>x!==i);save();rerender();});
-  $('w').oninput=e=>{S.q5.was=e.target.value;save()};$('at').oninput=e=>{S.q5.andersText=e.target.value;save()};$('o').oninput=e=>{S.q5.oefter=e.target.value;save()};},
+  $('w').oninput=e=>{S.q5.was=e.target.value;save()};if($('art')){$('art').oninput=e=>{S.q5.artText=e.target.value;save()};}$('at').oninput=e=>{S.q5.andersText=e.target.value;save()};$('o').oninput=e=>{S.q5.oefter=e.target.value;save()};},
  valid:()=>{if(!S.q5.was.trim())return 'Bitte beschreib den Moment in ein paar Sätzen.';if(!S.q5.anders.length&&!S.q5.andersText.trim())return 'Bitte kreuz an, was anders war, oder schreib es in das Feld.';return '';}});
 
 add({id:'q6',render:()=>`
@@ -332,7 +333,7 @@ function payload(){
  return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
   q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
   q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
-  q5:{art:S.q5.art===null?null:Q5A[S.q5.art],was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
+  q5:{art:S.q5.art===null?null:(S.q5.art===5&&(S.q5.artText||'').trim()?'Anderes: '+S.q5.artText.trim():Q5A[S.q5.art]),was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
   q8:Object.fromEntries(Q8C.map((c,i)=>[c,S.q8[i].filter(t=>t.trim())])),q9:{stunden:+S.q9.stunden,sinnvoll_prozent:S.q9.sinnvoll},
   gesendet:new Date().toISOString()};
 }
