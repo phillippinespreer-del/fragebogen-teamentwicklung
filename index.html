@@ -136,6 +136,7 @@ const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt en
 let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
  q4:Array(6).fill(null),q4w:[],q5:'',q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
  q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
+try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1)S=Object.assign(S,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=0;
