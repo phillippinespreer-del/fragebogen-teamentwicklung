@@ -138,7 +138,7 @@ const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt en
 
 /* ===== Zustand ===== */
 let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
- q4:Array(8).fill(null),q4w:[],q5:{art:null,was:'',anders:[],andersText:'',oefter:''},q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
+ q4:Array(8).fill(null),q4w:[],q5:{art:null,was:'',anders:[],andersText:'',oefter:''},q6:{p1:'',a1:'',p2:'',a2:'',heute:''},q7:[],q7andere:'',q7wann:null,
  q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
 try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<8)S.q4.push(null);if(typeof S.q5==='string')S.q5={art:null,was:S.q5,anders:[],andersText:'',oefter:''};}}catch(e){}
@@ -209,7 +209,7 @@ add({id:'q3',render:()=>`
 
 add({id:'t2',render:()=>`
  <p class="eyebrow">Teil 2 von 3</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
- <p class="lead">Diese Antworten zeige ich ohne Namen, als Spannbreite eurer Einschätzungen.</p>
+ <p class="lead">Die Einschätzungen aus Frage 4 zeige ich ohne Namen, als Spannbreite.</p>
  <p>Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>`});
 
 add({id:'q4',render:()=>`
@@ -249,16 +249,16 @@ add({id:'q5',render:()=>`
 
 add({id:'q6',render:()=>`
  <p class="eyebrow">Frage 6</p>
- <h2>Woran würdest du im Alltag merken, dass du von den anderen beiden gut eingebunden bist?</h2>
- <p class="hint">Gern je Person, so konkret wie möglich.</p>
+ <h2>Was glaubst du, brauchen die anderen beiden von dir, damit die Zusammenarbeit leichter wird?</h2>
+ <p class="hint">Gern je Person, so konkret wie möglich. Diese Antwort bringe ich im Workshop ein, sie fließt in eure Profilkarten.</p>
  <div class="two"><div><label class="f" for="p1">Person</label><input type="text" id="p1" value="${esc(S.q6.p1)}" placeholder="Vorname"></div><div></div></div>
- <textarea id="a1">${esc(S.q6.a1)}</textarea>
+ <textarea id="a1" placeholder="z. B. früher Bescheid, wenn ich etwas allein entscheide …">${esc(S.q6.a1)}</textarea>
  <div class="two"><div><label class="f" for="p2">Person</label><input type="text" id="p2" value="${esc(S.q6.p2)}" placeholder="Vorname"></div><div></div></div>
- <textarea id="a2">${esc(S.q6.a2)}</textarea>
- <p class="small" style="margin-top:14px">Ich bringe deine Antwort im Workshop ein. Soll sie bei mir bleiben, setz hier ein Häkchen.</p>
- <label class="check ${S.q6.nurIch?'on':''}"><input type="checkbox" id="ni" ${S.q6.nurIch?'checked':''}><span>Nur für Phillippine</span></label>
+ <textarea id="a2" placeholder="z. B. eine klare Meinung statt „mach mal“ …">${esc(S.q6.a2)}</textarea>
+ <label class="f" for="hs">Was davon gibst du heute schon, und was fällt dir schwer?</label>
+ <textarea id="hs">${esc(S.q6.heute||'')}</textarea>
  <p class="err" id="err"></p>`,
- bind:()=>{['p1','a1','p2','a2'].forEach(k=>$(k).oninput=e=>{S.q6[k]=e.target.value;save()});$('ni').onchange=e=>{S.q6.nurIch=e.target.checked;save();rerender();};},
+ bind:()=>{['p1','a1','p2','a2'].forEach(k=>$(k).oninput=e=>{S.q6[k]=e.target.value;save()});$('hs').oninput=e=>{S.q6.heute=e.target.value;save()};},
  valid:()=>(S.q6.a1.trim()||S.q6.a2.trim())?'':'Bitte schreib zumindest zu einer Person etwas.'});
 
 add({id:'t3',render:()=>`
@@ -333,7 +333,7 @@ function payload(){
  return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
   q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
   q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
-  q5:{art:S.q5.art===null?null:(S.q5.art===5&&(S.q5.artText||'').trim()?'Anderes: '+S.q5.artText.trim():Q5A[S.q5.art]),was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:S.q6,q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
+  q5:{art:S.q5.art===null?null:(S.q5.art===5&&(S.q5.artText||'').trim()?'Anderes: '+S.q5.artText.trim():Q5A[S.q5.art]),was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:{person1:S.q6.p1,braucht1:S.q6.a1,person2:S.q6.p2,braucht2:S.q6.a2,heute_schon_und_schwer:S.q6.heute||''},q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
   q8:Object.fromEntries(Q8C.map((c,i)=>[c,S.q8[i].filter(t=>t.trim())])),q9:{stunden:+S.q9.stunden,sinnvoll_prozent:S.q9.sinnvoll},
   gesendet:new Date().toISOString()};
 }
