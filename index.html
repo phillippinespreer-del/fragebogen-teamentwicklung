@@ -117,7 +117,9 @@ const Q4 = [
  ['Verlässlichkeit','Was wir untereinander zusagen, wird eingehalten.'],
  ['Offenheit','Ich kann Bedenken, Fehler und Widerspruch offen ansprechen, ohne dass es mir schadet.'],
  ['Rückhalt von außen','Wir bekommen von außen die Informationen, Entscheidungen und Unterstützung, die wir brauchen.'],
- ['Wirkung','Die Direktoren und ihre Teams merken, dass wir drei gut zusammenarbeiten.']
+ ['Wirkung bei den Direktoren','Die Direktoren und ihre Teams erleben uns drei als abgestimmtes Team.'],
+ ['Wirkung bei unserer Führungskraft','Unsere Führungskraft erlebt uns drei als abgestimmtes Team.'],
+ ['Wirkung in der Organisation','Im Rest des Unternehmens wird der Sales-Bereich als klar geführt wahrgenommen.']
 ];
 const Q7 = [
  'Ich bin viel unterwegs und meist nur am Handy.',
@@ -134,10 +136,10 @@ const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt en
 
 /* ===== Zustand ===== */
 let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
- q4:Array(6).fill(null),q4w:[],q5:'',q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
+ q4:Array(8).fill(null),q4w:[],q5:'',q6:{p1:'',a1:'',p2:'',a2:'',nurIch:false},q7:[],q7andere:'',q7wann:null,
  q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
 try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1)S=Object.assign(S,s);}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<8)S.q4.push(null);}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=0;
 
