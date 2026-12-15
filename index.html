@@ -195,13 +195,13 @@ add({id:'q2',render:()=>{const cE=S.q2.filter(v=>v==='E').length,cK=S.q2.filter(
 add({id:'q3',render:()=>`
  <p class="eyebrow">Frage 3</p>
  <h2>Wenn es eng wird</h2>
- <p class="hint">Stichpunkte reichen.</p>
- <label class="f" for="a">Woran merken die anderen beiden, dass du unter Druck bist?</label><textarea id="a">${esc(S.q3.zeichen)}</textarea>
- <label class="f" for="b">Was hilft dir dann?</label><textarea id="b">${esc(S.q3.hilft)}</textarea>
- <label class="f" for="c">Und was macht es schlimmer?</label><textarea id="c">${esc(S.q3.schlimmer)}</textarea>
+ <p class="hint">Denk an eine konkrete stressige Woche in den letzten Monaten. Zwei, drei Sätze pro Feld helfen mir mehr als ein einzelnes Stichwort.</p>
+ <label class="f" for="a">Was machst du anders, wenn du unter Druck bist? Woran merken die anderen beiden das?</label><textarea id="a" placeholder="z. B. Ich antworte knapper, ziehe mich zurück, werde schneller, will alles selbst machen …">${esc(S.q3.zeichen)}</textarea>
+ <label class="f" for="b">Was hilft dir in solchen Momenten von den anderen beiden?</label><textarea id="b" placeholder="z. B. eine klare Frage statt vieler Nachrichten, ein kurzer Anruf, Ruhe bis zum nächsten Tag …">${esc(S.q3.hilft)}</textarea>
+ <label class="f" for="c">Und was macht es dann schlimmer?</label><textarea id="c" placeholder="z. B. lange Chatverläufe, spontane Termine, noch eine Abstimmungsschleife …">${esc(S.q3.schlimmer)}</textarea>
  <p class="err" id="err"></p>`,
  bind:()=>{$('a').oninput=e=>{S.q3.zeichen=e.target.value;save()};$('b').oninput=e=>{S.q3.hilft=e.target.value;save()};$('c').oninput=e=>{S.q3.schlimmer=e.target.value;save()};},
- valid:()=>(S.q3.zeichen.trim()||S.q3.hilft.trim())?'':'Bitte schreib zumindest zu einer der ersten beiden Fragen etwas.'});
+ valid:()=>(S.q3.zeichen.trim()&&S.q3.hilft.trim())?'':'Bitte schreib zumindest zu den ersten beiden Fragen etwas.'});
 
 add({id:'t2',render:()=>`
  <p class="eyebrow">Teil 2 von 3</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
