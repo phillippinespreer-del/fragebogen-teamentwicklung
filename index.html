@@ -259,7 +259,7 @@ add({id:'q6',render:()=>`
  <textarea id="hs">${esc(S.q6.heute||'')}</textarea>
  <p class="err" id="err"></p>`,
  bind:()=>{['p1','a1','p2','a2'].forEach(k=>$(k).oninput=e=>{S.q6[k]=e.target.value;save()});$('hs').oninput=e=>{S.q6.heute=e.target.value;save()};},
- valid:()=>(S.q6.a1.trim()||S.q6.a2.trim())?'':'Bitte schreib zumindest zu einer Person etwas.'});
+ valid:()=>{if(!(S.q6.a1.trim()||S.q6.a2.trim()))return 'Bitte schreib zumindest zu einer Person etwas.';if(!(S.q6.heute||'').trim())return 'Bitte schreib auch, was du heute schon gibst und was dir schwerfällt.';return '';}});
 
 add({id:'t3',render:()=>`
  <p class="eyebrow">Teil 3 von 3</p><h1>Vorbereitung auf den 25. Januar</h1>
