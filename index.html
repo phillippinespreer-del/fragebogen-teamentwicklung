@@ -134,6 +134,7 @@ const Q7 = [
  'Ich sehe bisher keinen Nutzen gegenüber dem Chat.'
 ];
 const Q7W = ['Täglich kurz','Einmal pro Woche zu einem festen Zeitpunkt','Vor gemeinsamen Terminen','Nur, wenn mich jemand direkt darauf hinweist'];
+const Q8P = ['z. B. ein Vorhaben in deinem eigenen Bereich','z. B. ein Thema, das alle drei Bereiche betrifft','z. B. etwas, das bei euch landet, aber woanders hingehört'];
 const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt entscheiden','Liegt bei uns, gehört aber eigentlich woandershin'];
 
 /* ===== Zustand ===== */
@@ -283,9 +284,17 @@ add({id:'q7',render:()=>`
 
 add({id:'q8',render:()=>`
  <p class="eyebrow">Frage 8</p>
- <h2>Themen für 2027</h2>
- <p class="hint">Nenne pro Bereich bis zu drei konkrete Themen oder Vorhaben, keine Oberbegriffe.</p>
- ${Q8C.map((c,ci)=>`<div class="col card"><h3>${esc(c)}</h3>${[0,1,2].map(k=>`<input type="text" data-c="${ci}" data-k="${k}" value="${esc(S.q8[ci][k])}" placeholder="Thema ${k+1}" aria-label="${esc(c)}, Thema ${k+1}">`).join('')}</div>`).join('')}
+ <h2>Welche Themen liegen 2027 bei dir auf dem Tisch?</h2>
+ <div class="box"><p style="margin:0 0 8px"><b>Wozu diese Frage?</b></p>
+ <p style="margin:0">Eine Übersicht nützt nur, wenn echte Themen drinstehen. Aus euren Antworten mache ich Themenkarten. Am 25. Januar legt ihr damit fest, was bis zum zweiten Termin Vorrang hat und wer es federführend treibt. Diese Themen werden die ersten Einträge in eurer neuen Übersicht.</p></div>
+ <p style="margin:0 0 8px"><b>Auf welcher Flughöhe?</b></p>
+ <ol class="num">
+  <li><span><b>Zu groß:</b> „Umsatz steigern“ oder „Digitalisierung“. Das sind Ziele, keine Vorhaben.</span></li>
+  <li><span><b>Passend:</b> „Jahresplanung mit einem großen Partner abschließen“, „Zuständigkeiten für Konferenzen und Events klären“, „Neues Reporting für die Teams einführen“. Ein Vorhaben mit greifbarem Ergebnis, das über mehrere Wochen läuft.</span></li>
+  <li><span><b>Zu klein:</b> „Präsentation für Dienstag fertig machen“. Das ist eine Aufgabe.</span></li>
+ </ol>
+ <p class="hint">Faustregel: Ein Thema passt, wenn ihr in drei Monaten sagen könnt, ob es erledigt ist. Ordne jedes Thema gleich einer der drei Spalten zu, bis zu drei pro Spalte.</p>
+ ${Q8C.map((c,ci)=>`<div class="col card"><h3>${esc(c)}</h3>${[0,1,2].map(k=>`<input type="text" data-c="${ci}" data-k="${k}" value="${esc(S.q8[ci][k])}" placeholder="${k===0?esc(Q8P[ci]):'Thema '+(k+1)}" aria-label="${esc(c)}, Thema ${k+1}">`).join('')}</div>`).join('')}
  <p class="err" id="err"></p>`,
  bind:()=>document.querySelectorAll('input[data-c]').forEach(i=>i.oninput=()=>{S.q8[+i.dataset.c][+i.dataset.k]=i.value;save();}),
  valid:()=>S.q8.flat().some(t=>t.trim())?'':'Bitte nenne mindestens ein Thema.'});
