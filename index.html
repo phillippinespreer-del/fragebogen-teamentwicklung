@@ -157,7 +157,7 @@ add({id:'start',render:()=>`
  valid:()=>S.name.trim()?'':'Bitte trag deinen Vornamen ein.'});
 
 add({id:'t1',render:()=>`
- <p class="eyebrow">Teil 1 von 2</p><h1>Wie ich arbeite</h1>
+ <p class="eyebrow">Fragen 1 bis 4</p><h1>Wie ich arbeite</h1>
  <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus. Im Workshop legen wir dein Ergebnis neben den Blick der anderen beiden auf dich.</p>
  <p>Daraus entsteht für jede und jeden eine kurze Profilkarte: wie du arbeitest, was dir Energie gibt und wie man dich gut erreicht. Keine Ausrichtung ist besser als eine andere.</p>`});
 
@@ -205,10 +205,6 @@ add({id:'q3b',render:()=>`
  <p class="err" id="err"></p>`,
  bind:()=>{$('ia').oninput=e=>{S.interessen=e.target.value;save()};},
  valid:()=>S.interessen.trim()?'':'Bitte schreib zumindest ein Stichwort.'});
-
-add({id:'t2',render:()=>`
- <p class="eyebrow">Teil 2 von 2</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
- <p class="lead">Die Einschätzungen aus Frage 5 zeige ich ohne Namen, als Spannbreite.</p>`});
 
 add({id:'q4',render:()=>`
  <p class="eyebrow">Frage 5</p>
