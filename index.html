@@ -143,12 +143,12 @@ add({id:'start',render:()=>`
  <h1>Schön, dass du dir die Zeit nimmst.</h1>
  <p class="lead">Danke für eure Offenheit in den Interviews. Mit diesem Fragebogen möchte ich deinen Arbeitsstil besser verstehen und einen Ausgangswert für eure Zusammenarbeit festhalten. An ihm könnt ihr später ablesen, was sich verändert hat. Die Ergebnisse fließen in die Vorbereitung für den Workshop am 25. Januar.</p>
  <ol class="num">
-  <li>Etwa 15 Minuten, 4 Fragen in zwei Teilen. Es gibt keine richtigen oder falschen Antworten, Stichpunkte reichen.</li>
+  <li>Die Beantwortung dauert etwa 15 Minuten.</li>
   <li>Bitte bis zum 12. Januar 2027 abschicken.</li>
   <li>Du kannst jederzeit pausieren. Dein Zwischenstand bleibt in diesem Browser gespeichert.</li>
  </ol>
- <div class="box"><p style="margin:0 0 8px"><b>Wer sieht was</b></p>
- <p style="margin:0 0 8px">Teil 1 nutzen wir im Workshop gemeinsam, er ist die Grundlage für eure Profile. Teil 2 zeige ich ohne Namen, als Spannbreite eurer Einschätzungen. Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>
+ <div class="box"><p style="margin:0 0 8px"><b>Gut zu wissen</b></p>
+ <p style="margin:0 0 8px">Es gibt keine richtigen oder falschen Antworten. Bei drei Personen kann ich eure Antworten nicht völlig anonym zeigen. Unterschiede sind ausdrücklich gewollt: Gerade sie bringen im Workshop die hilfreichsten Erkenntnisse.</p>
  <p class="small" style="margin:0">Deine Antworten gehen direkt an mich und werden in einem Google-Formular in meinem Konto gespeichert. Ich nutze sie nur für unseren Workshop.</p></div>
  <label class="f" for="nm">Dein Vorname</label>
  <input type="text" id="nm" autocomplete="given-name" value="${esc(S.name)}">
@@ -198,8 +198,7 @@ add({id:'q3',render:()=>`
 
 add({id:'t2',render:()=>`
  <p class="eyebrow">Teil 2 von 2</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
- <p class="lead">Die Einschätzungen aus Frage 4 zeige ich ohne Namen, als Spannbreite.</p>
- <p>Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>`});
+ <p class="lead">Die Einschätzungen aus Frage 4 zeige ich ohne Namen, als Spannbreite.</p>`});
 
 add({id:'q4',render:()=>`
  <p class="eyebrow">Frage 4</p>
