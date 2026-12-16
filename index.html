@@ -84,7 +84,7 @@ const FORM = {
   answers: 'entry.2132120220',         // entry.xxxxx
   version: 'entry.1128187973'          // entry.xxxxx
 };
-const VERSION = 'v9-2026-12-16';
+const VERSION = 'v10-2026-12-16';
 const KEY = 'fb-team-v9';
 
 /* ===== Inhalte ===== */
@@ -124,7 +124,7 @@ const Q4 = [
  ['Aufwand der Abstimmung','Unsere Abstimmung zu dritt ist ihren Aufwand wert.']
 ];
 /* ===== Zustand ===== */
-let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
+let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},interessen:'',
  q4:Array(9).fill(null),q4w:[],sent:false};
 try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<9)S.q4.push(null);}}catch(e){}
@@ -196,12 +196,22 @@ add({id:'q3',render:()=>`
  bind:()=>{$('a').oninput=e=>{S.q3.zeichen=e.target.value;save()};$('b').oninput=e=>{S.q3.hilft=e.target.value;save()};$('c').oninput=e=>{S.q3.schlimmer=e.target.value;save()};},
  valid:()=>(S.q3.zeichen.trim()&&S.q3.hilft.trim())?'':'Bitte schreib zumindest zu den ersten beiden Fragen etwas.'});
 
+add({id:'q3b',render:()=>`
+ <p class="eyebrow">Frage 4</p>
+ <h2>Sprich mit mir über …</h2>
+ <p class="wofuer"><b>Wofür?</b> Kommt auf deine Profilkarte. So erfahren die anderen beiden, worüber sie mit dir ins Gespräch kommen können.</p>
+ <p class="hint">Themen, Erfahrungen oder Interessen, die die anderen beiden vielleicht noch nicht von dir kennen, gern auch jenseits des Tagesgeschäfts. Zwei, drei Stichworte reichen.</p>
+ <textarea id="ia" placeholder="z. B. Erfahrungen aus einer früheren Station, ein Hobby, ein Thema, über das du gerade viel liest …">${esc(S.interessen)}</textarea>
+ <p class="err" id="err"></p>`,
+ bind:()=>{$('ia').oninput=e=>{S.interessen=e.target.value;save()};},
+ valid:()=>S.interessen.trim()?'':'Bitte schreib zumindest ein Stichwort.'});
+
 add({id:'t2',render:()=>`
  <p class="eyebrow">Teil 2 von 2</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
- <p class="lead">Die Einschätzungen aus Frage 4 zeige ich ohne Namen, als Spannbreite.</p>`});
+ <p class="lead">Die Einschätzungen aus Frage 5 zeige ich ohne Namen, als Spannbreite.</p>`});
 
 add({id:'q4',render:()=>`
- <p class="eyebrow">Frage 4</p>
+ <p class="eyebrow">Frage 5</p>
  <h2>Was zeichnet wirksame Führungsteams aus?</h2>
  <p class="wofuer"><b>Wofür?</b> Zeigt, wo die drei Einschätzungen übereinstimmen und wo sie auseinandergehen. Dort setzen wir an. Am zweiten Workshop-Tag und beim Recap frage ich das noch einmal, damit sichtbar wird, was sich verändert hat.</p>
  <p class="hint">Wie gut trifft das aus deiner Sicht heute auf die Zusammenarbeit zu dritt zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
@@ -244,7 +254,7 @@ $('next').onclick=async()=>{
 function payload(){
  const sums={Distanz:0,Naehe:0,Dauer:0,Wechsel:0};S.q1.forEach((v,i)=>sums[POLE[i]]+=v||0);
  return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
-  q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
+  q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,sprich_mit_mir_ueber:S.interessen||'',
   q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
   gesendet:new Date().toISOString()};
 }
