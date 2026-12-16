@@ -141,14 +141,14 @@ const add=(o)=>screens.push(o);
 add({id:'start',render:()=>`
  <p class="eyebrow">Workshop am 25. Januar</p>
  <h1>Schön, dass du dir die Zeit nimmst.</h1>
- <p class="lead">Danke für eure Offenheit in den Interviews. Mit diesem Fragebogen möchte ich deinen Arbeitsstil besser verstehen und einen Ausgangswert für eure Zusammenarbeit festhalten. An ihm könnt ihr später ablesen, was sich verändert hat. Die Ergebnisse fließen in die Vorbereitung für den Workshop am 25. Januar.</p>
+ <p class="lead">Danke für deine Offenheit im Interview. Mit diesem Fragebogen möchte ich deinen Arbeitsstil besser verstehen und einen Ausgangswert für die Zusammenarbeit zu dritt festhalten. An ihm lässt sich später ablesen, was sich verändert hat. Die Ergebnisse fließen in die Vorbereitung für den Workshop am 25. Januar.</p>
  <ol class="num">
   <li>Die Beantwortung dauert etwa 15 Minuten.</li>
   <li>Bitte bis zum 12. Januar 2027 abschicken.</li>
   <li>Du kannst jederzeit pausieren. Dein Zwischenstand bleibt in diesem Browser gespeichert.</li>
  </ol>
  <div class="box"><p style="margin:0 0 8px"><b>Gut zu wissen</b></p>
- <p style="margin:0 0 8px">Es gibt keine richtigen oder falschen Antworten. Bei drei Personen kann ich eure Antworten nicht völlig anonym zeigen. Unterschiede sind ausdrücklich gewollt: Gerade sie bringen im Workshop die hilfreichsten Erkenntnisse.</p>
+ <p style="margin:0 0 8px">Es gibt keine richtigen oder falschen Antworten. Bei drei Personen kann ich die Antworten nicht völlig anonym zeigen. Unterschiede sind ausdrücklich gewollt: Gerade sie bringen im Workshop die hilfreichsten Erkenntnisse.</p>
  <p class="small" style="margin:0">Deine Antworten gehen direkt an mich und werden in einem Google-Formular in meinem Konto gespeichert. Ich nutze sie nur für unseren Workshop.</p></div>
  <label class="f" for="nm">Dein Vorname</label>
  <input type="text" id="nm" autocomplete="given-name" value="${esc(S.name)}">
@@ -159,7 +159,7 @@ add({id:'start',render:()=>`
 add({id:'t1',render:()=>`
  <p class="eyebrow">Teil 1 von 2</p><h1>Wie ich arbeite</h1>
  <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus und bringe sie als gemeinsame Landkarte in den Workshop mit.</p>
- <p>Sie zeigt, wo ihr euch ähnelt und wo ihr euch ergänzt. Keine Ausrichtung ist besser als eine andere. Im Workshop ergänzen die anderen beiden ihren Blick auf dich, daraus entsteht für jede und jeden eine kurze Profilkarte.</p>`});
+ <p>Sie zeigt, wo sich die drei Profile ähneln und wo sie sich ergänzen. Keine Ausrichtung ist besser als eine andere. Im Workshop ergänzen die anderen beiden ihren Blick auf dich, daraus entsteht für jede und jeden eine kurze Profilkarte.</p>`});
 
 const fours=()=>S.q1.filter(v=>v===4).length;
 [[0,4],[4,8],[8,12]].forEach(([a,b],pi)=>add({id:'q1'+pi,render:()=>`
@@ -176,7 +176,7 @@ const fours=()=>S.q1.filter(v=>v===4).length;
 add({id:'q2',render:()=>{const cE=S.q2.filter(v=>v==='E').length,cK=S.q2.filter(v=>v==='K').length;return `
  <p class="eyebrow">Frage 2</p>
  <h2>Welche Arbeitsphasen geben dir Energie?</h2>
- <p class="wofuer"><b>Wofür?</b> Zeigt, wo ihr euch ergänzt und welche Arbeit keinem von euch Energie gibt. Das hilft später beim Verteilen von Themen.</p>
+ <p class="wofuer"><b>Wofür?</b> Zeigt, wo sich die drei Profile ergänzen und welche Arbeit niemandem Energie gibt. Das hilft später beim Verteilen von Themen.</p>
  <p class="hint">Jede Aufgabe durchläuft diese sechs Phasen. Wähle pro Phase, was für dich zutrifft. Mindestens zweimal „gibt mir Energie“ und mindestens zweimal „kostet mich Kraft“.</p>
  <div class="counter">Energie: <b>${cE}</b> (mind. 2) · Kraft: <b>${cK}</b> (mind. 2)</div>
  ${Q2.map((p,i)=>`<div class="card"><p class="t"><b>${p[0]}:</b> ${esc(p[1])}</p><div class="seg">${Q2O.map(o=>`<button type="button" data-i="${i}" data-v="${o[0]}" class="${S.q2[i]===o[0]?'on':''}" aria-pressed="${S.q2[i]===o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}
@@ -203,8 +203,8 @@ add({id:'t2',render:()=>`
 add({id:'q4',render:()=>`
  <p class="eyebrow">Frage 4</p>
  <h2>Was zeichnet wirksame Führungsteams aus?</h2>
- <p class="wofuer"><b>Wofür?</b> Zeigt, wo ihr euch einig seid und wo eure Sicht auseinandergeht. Dort setzen wir an. Am zweiten Workshop-Tag und beim Recap frage ich das noch einmal, damit ihr seht, was sich verändert hat.</p>
- <p class="hint">Wie gut trifft das heute auf euch drei zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
+ <p class="wofuer"><b>Wofür?</b> Zeigt, wo die drei Einschätzungen übereinstimmen und wo sie auseinandergehen. Dort setzen wir an. Am zweiten Workshop-Tag und beim Recap frage ich das noch einmal, damit sichtbar wird, was sich verändert hat.</p>
+ <p class="hint">Wie gut trifft das aus deiner Sicht heute auf die Zusammenarbeit zu dritt zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
  <div class="counter">Als wichtig markiert: <b>${S.q4w.length} von 2</b></div>
  ${Q4.map((m,i)=>`<div class="card"><p class="t"><b>${m[0]}.</b> ${esc(m[1])}</p>
   <div class="rng"><input type="range" min="1" max="10" step="1" value="${S.q4[i]??5}" data-i="${i}" aria-label="${esc(m[0])}"><output id="o${i}" class="${S.q4[i]===null?'empty':''}">${S.q4[i]??'–'}</output></div>
@@ -217,7 +217,7 @@ add({id:'q4',render:()=>`
 
 add({id:'end',render:()=>S.sent?`
  <p class="eyebrow">Geschafft</p><h1>Danke dir.</h1>
- <p class="lead">Deine Antworten sind bei mir angekommen. Ich freue mich auf den Tag mit euch.</p><p>Phillippine</p>`:`
+ <p class="lead">Deine Antworten sind bei mir angekommen. Ich freue mich auf den Workshop-Tag.</p><p>Phillippine</p>`:`
  <p class="eyebrow">Fast fertig</p><h1>Alles beantwortet.</h1>
  <p class="lead">Mit „Abschicken“ gehen deine Antworten an mich. Vorher kannst du mit „Zurück“ alles noch einmal ansehen.</p>
  <p class="err" id="err"></p>`});
