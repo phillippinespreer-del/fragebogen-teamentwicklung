@@ -208,13 +208,13 @@ add({id:'q3b',render:()=>`
 
 add({id:'q4',render:()=>`
  <p class="eyebrow">Frage 5</p>
- <h2>Was zeichnet wirksame Führungsteams aus?</h2>
+ <h2>Wie erlebst du die Zusammenarbeit zu dritt im Moment?</h2>
  <p class="wofuer"><b>Wofür?</b> Zeigt, wo die drei Einschätzungen übereinstimmen und wo sie auseinandergehen. Dort setzen wir an. Am zweiten Workshop-Tag und beim Recap frage ich das noch einmal, damit sichtbar wird, was sich verändert hat.</p>
- <p class="hint">Wie gut trifft das aus deiner Sicht heute auf die Zusammenarbeit zu dritt zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
- <div class="counter">Als wichtig markiert: <b>${S.q4w.length} von 2</b></div>
+ <p class="hint">Es geht um den <b>Ist-Stand</b>, nicht darum, wie es sein sollte. Schätze für jede Aussage ein, wie sehr sie heute zutrifft. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
+ <div class="counter">So, wie es heute ist · Als wichtig markiert: <b>${S.q4w.length} von 2</b></div>
  ${Q4.map((m,i)=>`<div class="card"><p class="t"><b>${m[0]}.</b> ${esc(m[1])}</p>
   <div class="rng"><input type="range" min="1" max="10" step="1" value="${S.q4[i]??5}" data-i="${i}" aria-label="${esc(m[0])}"><output id="o${i}" class="${S.q4[i]===null?'empty':''}">${S.q4[i]??'–'}</output></div>
-  <div class="scale-l"><span>1 gar nicht</span><span>10 vollständig</span></div>
+  <div class="scale-l"><span>1 trifft heute nicht zu</span><span>10 trifft heute voll zu</span></div>
   <button type="button" class="star ${S.q4w.includes(i)?'on':''}" data-i="${i}" ${!S.q4w.includes(i)&&S.q4w.length>=2?'disabled':''}>${S.q4w.includes(i)?'★ Wichtig':'☆ Als wichtig markieren'}</button></div>`).join('')}
  <p class="err" id="err"></p>`,
  bind:()=>{document.querySelectorAll('input[type=range]').forEach(r=>{const h=()=>{const i=+r.dataset.i;S.q4[i]=+r.value;const o=$('o'+i);o.textContent=r.value;o.classList.remove('empty');save();};r.oninput=h;r.onchange=h;});
