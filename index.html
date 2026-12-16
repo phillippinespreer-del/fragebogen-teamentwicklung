@@ -158,14 +158,14 @@ add({id:'start',render:()=>`
 
 add({id:'t1',render:()=>`
  <p class="eyebrow">Teil 1 von 2</p><h1>Wie ich arbeite</h1>
- <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus und bringe sie als gemeinsame Landkarte in den Workshop mit.</p>
- <p>Sie zeigt, wo sich die drei Profile ähneln und wo sie sich ergänzen. Keine Ausrichtung ist besser als eine andere. Im Workshop ergänzen die anderen beiden ihren Blick auf dich, daraus entsteht für jede und jeden eine kurze Profilkarte.</p>`});
+ <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus. Im Workshop legen wir dein Ergebnis neben den Blick der anderen beiden auf dich.</p>
+ <p>Daraus entsteht für jede und jeden eine kurze Profilkarte: wie du arbeitest, was dir Energie gibt und wie man dich gut erreicht. Keine Ausrichtung ist besser als eine andere.</p>`});
 
 const fours=()=>S.q1.filter(v=>v===4).length;
 [[0,4],[4,8],[8,12]].forEach(([a,b],pi)=>add({id:'q1'+pi,render:()=>`
  <p class="eyebrow">Frage 1 · Seite ${pi+1} von 3</p>
  <h2>Wie sehr trifft das auf dich zu?</h2>
- <p class="wofuer"><b>Wofür?</b> Ergibt deinen Platz auf der gemeinsamen Landkarte, mit der wir den Workshop-Tag beginnen.</p>
+ <p class="wofuer"><b>Wofür?</b> Zeigt deine Grundausrichtung im Arbeitsalltag. Im Workshop vergleichen wir sie mit dem Blick der anderen beiden.</p>
  <p class="hint">Denk an deinen Arbeitsalltag, nicht an dein Ideal. 1 = trifft kaum zu, 4 = trifft voll zu.</p>
  <div class="counter" id="c4">Die 4 darfst du höchstens viermal vergeben. Vergeben: <b>${fours()} von 4</b></div>
  ${Q1.slice(a,b).map((t,k)=>{const i=a+k;return `<div class="card"><p class="t">${esc(t)}</p><div class="seg" role="radiogroup" aria-label="${esc(t)}">${[1,2,3,4].map(v=>`<button type="button" data-i="${i}" data-v="${v}" class="${S.q1[i]===v?'on':''}" ${v===4&&S.q1[i]!==4&&fours()>=4?'disabled':''} aria-pressed="${S.q1[i]===v}">${v}</button>`).join('')}</div><div class="scale-l"><span>trifft kaum zu</span><span>trifft voll zu</span></div></div>`}).join('')}
