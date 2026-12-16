@@ -51,6 +51,7 @@ label.f{display:block;font-weight:500;margin:14px 0 6px}
 .col{margin:0 0 18px}
 .col h3{font-size:15px;margin:0 0 8px}
 .col input{margin:0 0 6px}
+.wofuer{font-size:14px;background:var(--fl);border-left:3px solid var(--vio);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 16px;line-height:1.45}
 .err{color:var(--warn);font-size:14px;margin:10px 0 0;min-height:20px}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(245,242,251,.96);border-top:1px solid var(--bd);backdrop-filter:blur(6px)}
 nav .in{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;gap:10px}
@@ -83,8 +84,8 @@ const FORM = {
   answers: 'entry.2132120220',         // entry.xxxxx
   version: 'entry.1128187973'          // entry.xxxxx
 };
-const VERSION = 'v8-2026-12-15';
-const KEY = 'fb-team-v8';
+const VERSION = 'v9-2026-12-16';
+const KEY = 'fb-team-v9';
 
 /* ===== Inhalte ===== */
 const Q1 = [
@@ -119,30 +120,14 @@ const Q4 = [
  ['Rückhalt von außen','Wir bekommen von außen die Informationen, Entscheidungen und Unterstützung, die wir brauchen.'],
  ['Wirkung bei den Mitarbeitenden','Unsere Mitarbeitenden erleben uns drei als abgestimmtes Team.'],
  ['Wirkung bei unserer Führungskraft','Unsere Führungskraft erlebt uns drei als abgestimmtes Team.'],
- ['Wirkung in der Organisation','Im Rest des Unternehmens wird der Sales-Bereich als klar geführt wahrgenommen.']
+ ['Wirkung in der Organisation','Im Rest des Unternehmens wird der Sales-Bereich als klar geführt wahrgenommen.'],
+ ['Aufwand der Abstimmung','Unsere Abstimmung zu dritt ist ihren Aufwand wert.']
 ];
-const Q5A = ['Eine gemeinsame Entscheidung','Ein Termin mit unseren Mitarbeitenden','Ein Engpass oder eine Krise','Ein Projekt oder Event','Ein Gespräch zu dritt','Etwas anderes'];
-const Q5B = ['Wir waren gut vorbereitet','Es war klar, wer entscheidet','Wir haben uns bewusst Zeit genommen','Wir hatten dasselbe Ziel vor Augen','Jede und jeder hat die eigene Stärke eingebracht','Wir haben direkt miteinander gesprochen statt im Chat','Druck von außen hat uns zusammengebracht','Wir haben offen widersprochen und es trotzdem gut gelöst'];
-const Q7 = [
- 'Ich bin viel unterwegs und meist nur am Handy.',
- 'Es gibt keinen festen Anlass, also vergesse ich es.',
- 'Es gibt zu viele Kanäle, ich weiß nicht, wo was steht.',
- 'Zu viel Text, ich finde das Relevante nicht schnell.',
- 'Pflegen kostet Zeit, die ich nicht habe.',
- 'Es ist unklar, wer was einträgt.',
- 'Ich kläre Dinge lieber direkt im Gespräch.',
- 'Ich sehe bisher keinen Nutzen gegenüber dem Chat.'
-];
-const Q7W = ['Täglich kurz','Einmal pro Woche zu einem festen Zeitpunkt','Vor gemeinsamen Terminen','Nur, wenn mich jemand direkt darauf hinweist'];
-const Q8P = ['z. B. ein Vorhaben in deinem eigenen Bereich','z. B. ein Thema, das alle drei Bereiche betrifft','z. B. etwas, das bei euch landet, aber woanders hingehört'];
-const Q8C = ['Verantworte ich allein, mit Info an euch','Müssen wir zu dritt entscheiden','Liegt bei uns, gehört aber eigentlich woandershin'];
-
 /* ===== Zustand ===== */
 let S = {name:'',q1:Array(12).fill(null),q2:Array(6).fill(null),q3:{zeichen:'',hilft:'',schlimmer:''},
- q4:Array(8).fill(null),q4w:[],q5:{art:null,was:'',anders:[],andersText:'',oefter:''},q6:{p1:'',a1:'',p2:'',a2:'',heute:''},q7:[],q7andere:'',q7wann:null,
- q8:[['','',''],['','',''],['','','']],q9:{stunden:'',sinnvoll:null},sent:false};
+ q4:Array(9).fill(null),q4w:[],sent:false};
 try{if(/[?&]neu\b/.test(location.search))localStorage.removeItem(KEY);}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<8)S.q4.push(null);if(typeof S.q5==='string')S.q5={art:null,was:S.q5,anders:[],andersText:'',oefter:''};}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q1){S=Object.assign(S,s);while(S.q4.length<9)S.q4.push(null);}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let cur=0;
 
@@ -156,14 +141,14 @@ const add=(o)=>screens.push(o);
 add({id:'start',render:()=>`
  <p class="eyebrow">Workshop am 25. Januar</p>
  <h1>Schön, dass du dir die Zeit nimmst.</h1>
- <p class="lead">Danke für eure Offenheit in den Interviews. Dieser Fragebogen fragt nicht noch einmal dasselbe. Er geht dorthin, wo die Interviews nicht hinkamen: wie du im Alltag konkret arbeitest, und was ihr für den Workshop-Tag mitbringt.</p>
+ <p class="lead">Danke für eure Offenheit in den Interviews. Dieser Fragebogen fragt nicht noch einmal dasselbe. Er geht dorthin, wo die Interviews nicht hinkamen: wie du im Alltag konkret arbeitest und wie du eure Zusammenarbeit heute einschätzt. Alles andere klären wir gemeinsam am 25. Januar.</p>
  <ol class="num">
-  <li>Etwa 20 Minuten, 9 Fragen in drei Teilen. Es gibt keine richtigen oder falschen Antworten, Stichpunkte reichen.</li>
+  <li>Etwa 15 Minuten, 4 Fragen in zwei Teilen. Es gibt keine richtigen oder falschen Antworten, Stichpunkte reichen.</li>
   <li>Bitte bis zum 12. Januar 2027 abschicken.</li>
   <li>Du kannst jederzeit pausieren. Dein Zwischenstand bleibt in diesem Browser gespeichert.</li>
  </ol>
  <div class="box"><p style="margin:0 0 8px"><b>Wer sieht was</b></p>
- <p style="margin:0 0 8px">Teil 1 nutzen wir im Workshop gemeinsam, er ist die Grundlage für eure Stärken-Profile. Teil 2 zeige ich ohne Namen, als Spannbreite eurer Einschätzungen. Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch. Teil 3 ist Arbeitsmaterial für den Tag.</p>
+ <p style="margin:0 0 8px">Teil 1 nutzen wir im Workshop gemeinsam, er ist die Grundlage für eure Profile. Teil 2 zeige ich ohne Namen, als Spannbreite eurer Einschätzungen. Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>
  <p class="small" style="margin:0">Deine Antworten gehen direkt an mich und werden in einem Google-Formular in meinem Konto gespeichert. Ich nutze sie nur für unseren Workshop.</p></div>
  <label class="f" for="nm">Dein Vorname</label>
  <input type="text" id="nm" autocomplete="given-name" value="${esc(S.name)}">
@@ -172,14 +157,15 @@ add({id:'start',render:()=>`
  valid:()=>S.name.trim()?'':'Bitte trag deinen Vornamen ein.'});
 
 add({id:'t1',render:()=>`
- <p class="eyebrow">Teil 1 von 3</p><h1>Wie ich arbeite</h1>
+ <p class="eyebrow">Teil 1 von 2</p><h1>Wie ich arbeite</h1>
  <p class="lead">Die Antworten aus Teil 1 werte ich vorab aus und bringe sie als gemeinsame Landkarte in den Workshop mit.</p>
- <p>Sie zeigt, wo ihr euch ähnelt und wo ihr euch ergänzt. Keine Ausrichtung ist besser als eine andere.</p>`});
+ <p>Sie zeigt, wo ihr euch ähnelt und wo ihr euch ergänzt. Keine Ausrichtung ist besser als eine andere. Im Workshop ergänzen die anderen beiden ihren Blick auf dich, daraus entsteht für jede und jeden eine kurze Profilkarte.</p>`});
 
 const fours=()=>S.q1.filter(v=>v===4).length;
 [[0,4],[4,8],[8,12]].forEach(([a,b],pi)=>add({id:'q1'+pi,render:()=>`
  <p class="eyebrow">Frage 1 · Seite ${pi+1} von 3</p>
  <h2>Wie sehr trifft das auf dich zu?</h2>
+ <p class="wofuer"><b>Wofür?</b> Ergibt deinen Platz auf der gemeinsamen Landkarte, mit der wir den Workshop-Tag beginnen.</p>
  <p class="hint">Denk an deinen Arbeitsalltag, nicht an dein Ideal. 1 = trifft kaum zu, 4 = trifft voll zu.</p>
  <div class="counter" id="c4">Die 4 darfst du höchstens viermal vergeben. Vergeben: <b>${fours()} von 4</b></div>
  ${Q1.slice(a,b).map((t,k)=>{const i=a+k;return `<div class="card"><p class="t">${esc(t)}</p><div class="seg" role="radiogroup" aria-label="${esc(t)}">${[1,2,3,4].map(v=>`<button type="button" data-i="${i}" data-v="${v}" class="${S.q1[i]===v?'on':''}" ${v===4&&S.q1[i]!==4&&fours()>=4?'disabled':''} aria-pressed="${S.q1[i]===v}">${v}</button>`).join('')}</div><div class="scale-l"><span>trifft kaum zu</span><span>trifft voll zu</span></div></div>`}).join('')}
@@ -190,6 +176,7 @@ const fours=()=>S.q1.filter(v=>v===4).length;
 add({id:'q2',render:()=>{const cE=S.q2.filter(v=>v==='E').length,cK=S.q2.filter(v=>v==='K').length;return `
  <p class="eyebrow">Frage 2</p>
  <h2>Welche Arbeitsphasen geben dir Energie?</h2>
+ <p class="wofuer"><b>Wofür?</b> Zeigt, wo ihr euch ergänzt und welche Arbeit keinem von euch Energie gibt. Das hilft später beim Verteilen von Themen.</p>
  <p class="hint">Jede Aufgabe durchläuft diese sechs Phasen. Wähle pro Phase, was für dich zutrifft. Mindestens zweimal „gibt mir Energie“ und mindestens zweimal „kostet mich Kraft“.</p>
  <div class="counter">Energie: <b>${cE}</b> (mind. 2) · Kraft: <b>${cK}</b> (mind. 2)</div>
  ${Q2.map((p,i)=>`<div class="card"><p class="t"><b>${p[0]}:</b> ${esc(p[1])}</p><div class="seg">${Q2O.map(o=>`<button type="button" data-i="${i}" data-v="${o[0]}" class="${S.q2[i]===o[0]?'on':''}" aria-pressed="${S.q2[i]===o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}
@@ -200,6 +187,7 @@ add({id:'q2',render:()=>{const cE=S.q2.filter(v=>v==='E').length,cK=S.q2.filter(
 add({id:'q3',render:()=>`
  <p class="eyebrow">Frage 3</p>
  <h2>Wenn es eng wird</h2>
+ <p class="wofuer"><b>Wofür?</b> Fließt in deine Profilkarte: wie die anderen beiden dich auch in vollen Wochen gut erreichen.</p>
  <p class="hint">Denk an eine konkrete stressige Woche in den letzten Monaten. Zwei, drei Sätze pro Feld helfen mir mehr als ein einzelnes Stichwort.</p>
  <label class="f" for="a">Was machst du anders, wenn du unter Druck bist? Woran merken die anderen beiden das?</label><textarea id="a" placeholder="z. B. Ich antworte knapper, ziehe mich zurück, werde schneller, will alles selbst machen …">${esc(S.q3.zeichen)}</textarea>
  <label class="f" for="b">Was hilft dir in solchen Momenten von den anderen beiden?</label><textarea id="b" placeholder="z. B. eine klare Frage statt vieler Nachrichten, ein kurzer Anruf, Ruhe bis zum nächsten Tag …">${esc(S.q3.hilft)}</textarea>
@@ -209,13 +197,14 @@ add({id:'q3',render:()=>`
  valid:()=>(S.q3.zeichen.trim()&&S.q3.hilft.trim())?'':'Bitte schreib zumindest zu den ersten beiden Fragen etwas.'});
 
 add({id:'t2',render:()=>`
- <p class="eyebrow">Teil 2 von 3</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
+ <p class="eyebrow">Teil 2 von 2</p><h1>Wie ich unsere Zusammenarbeit erlebe</h1>
  <p class="lead">Die Einschätzungen aus Frage 4 zeige ich ohne Namen, als Spannbreite.</p>
  <p>Bei drei Personen ist das nicht völlig anonym. Unterschiede sind ausdrücklich gewollt, sie sind der Ausgangspunkt für das Gespräch.</p>`});
 
 add({id:'q4',render:()=>`
  <p class="eyebrow">Frage 4</p>
  <h2>Was zeichnet wirksame Führungsteams aus?</h2>
+ <p class="wofuer"><b>Wofür?</b> Zeigt, wo ihr euch einig seid und wo eure Sicht auseinandergeht. Dort setzen wir an. Am zweiten Workshop-Tag und beim Recap frage ich das noch einmal, damit ihr seht, was sich verändert hat.</p>
  <p class="hint">Wie gut trifft das heute auf euch drei zu? 1 = gar nicht, 10 = vollständig. Ein ehrlicher Wert hilft mehr als ein freundlicher. Markiere außerdem genau zwei Punkte, bei denen dir der nächste Schritt am wichtigsten ist.</p>
  <div class="counter">Als wichtig markiert: <b>${S.q4w.length} von 2</b></div>
  ${Q4.map((m,i)=>`<div class="card"><p class="t"><b>${m[0]}.</b> ${esc(m[1])}</p>
@@ -226,90 +215,6 @@ add({id:'q4',render:()=>`
  bind:()=>{document.querySelectorAll('input[type=range]').forEach(r=>{const h=()=>{const i=+r.dataset.i;S.q4[i]=+r.value;const o=$('o'+i);o.textContent=r.value;o.classList.remove('empty');save();};r.oninput=h;r.onchange=h;});
   document.querySelectorAll('.star').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.q4w=S.q4w.includes(i)?S.q4w.filter(x=>x!==i):[...S.q4w,i];save();rerender();});},
  valid:()=>{if(S.q4.some(v=>v===null))return 'Bitte schieb jeden Regler einmal auf deinen Wert, auch wenn es die 5 ist.';if(S.q4w.length!==2)return 'Bitte markiere genau zwei Punkte als wichtig.';return '';}});
-
-add({id:'q5',render:()=>`
- <p class="eyebrow">Frage 5</p>
- <h2>Denk an einen Moment in den letzten Monaten, in dem es zu dritt richtig gut lief.</h2>
- <p class="hint">Nimm dir kurz Zeit, bis dir ein konkreter Moment einfällt. Es muss nichts Großes sein.</p>
- <label class="f">Was für ein Moment war das?</label>
- <div class="seg" style="margin-bottom:6px">${Q5A.map((t,i)=>`<button type="button" class="${S.q5.art===i?'on':''}" data-a="${i}" aria-pressed="${S.q5.art===i}" style="flex:1 1 45%">${esc(t)}</button>`).join('')}</div>
- ${S.q5.art===5?`<input type="text" id="art" placeholder="Was für ein Moment war es?" value="${esc(S.q5.artText||'')}" style="margin-bottom:4px">`:''}
- <label class="f" for="w">Was ist passiert? Wann war das, worum ging es, wer hat was getan?</label>
- <textarea id="w" placeholder="z. B. Im Oktober mussten wir kurzfristig entscheiden, ob … eine hat …, einer hat …, und am Ende …">${esc(S.q5.was)}</textarea>
- <label class="f">Was war da anders als sonst?</label>
- <p class="small" style="margin:0 0 8px">Kreuz an, was passt, gern mehreres.</p>
- ${Q5B.map((t,i)=>`<label class="check ${S.q5.anders.includes(i)?'on':''}"><input type="checkbox" data-b="${i}" ${S.q5.anders.includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}
- <input type="text" id="at" placeholder="Etwas anderes …" value="${esc(S.q5.andersText)}">
- <label class="f" for="o">Was davon würdest du gern öfter haben?</label>
- <textarea id="o" style="min-height:70px">${esc(S.q5.oefter)}</textarea>
- <p class="err" id="err"></p>`,
- bind:()=>{document.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{S.q5.art=+b.dataset.a;save();rerender();if(S.q5.art===5&&$('art'))$('art').focus();});
-  document.querySelectorAll('input[data-b]').forEach(c=>c.onchange=()=>{const i=+c.dataset.b;S.q5.anders=c.checked?[...new Set([...S.q5.anders,i])]:S.q5.anders.filter(x=>x!==i);save();rerender();});
-  $('w').oninput=e=>{S.q5.was=e.target.value;save()};if($('art')){$('art').oninput=e=>{S.q5.artText=e.target.value;save()};}$('at').oninput=e=>{S.q5.andersText=e.target.value;save()};$('o').oninput=e=>{S.q5.oefter=e.target.value;save()};},
- valid:()=>{if(!S.q5.was.trim())return 'Bitte beschreib den Moment in ein paar Sätzen.';if(!S.q5.anders.length&&!S.q5.andersText.trim())return 'Bitte kreuz an, was anders war, oder schreib es in das Feld.';return '';}});
-
-add({id:'q6',render:()=>`
- <p class="eyebrow">Frage 6</p>
- <h2>Was glaubst du, brauchen die anderen beiden von dir, damit die Zusammenarbeit leichter wird?</h2>
- <p class="hint">Gern je Person, so konkret wie möglich. Diese Antwort bringe ich im Workshop ein, sie fließt in eure Profilkarten.</p>
- <div class="two"><div><label class="f" for="p1">Person</label><input type="text" id="p1" value="${esc(S.q6.p1)}" placeholder="Vorname"></div><div></div></div>
- <textarea id="a1" placeholder="z. B. früher Bescheid, wenn ich etwas allein entscheide …">${esc(S.q6.a1)}</textarea>
- <div class="two"><div><label class="f" for="p2">Person</label><input type="text" id="p2" value="${esc(S.q6.p2)}" placeholder="Vorname"></div><div></div></div>
- <textarea id="a2" placeholder="z. B. eine klare Meinung statt „mach mal“ …">${esc(S.q6.a2)}</textarea>
- <label class="f" for="hs">Was davon gibst du heute schon, und was fällt dir schwer?</label>
- <textarea id="hs">${esc(S.q6.heute||'')}</textarea>
- <p class="err" id="err"></p>`,
- bind:()=>{['p1','a1','p2','a2'].forEach(k=>$(k).oninput=e=>{S.q6[k]=e.target.value;save()});$('hs').oninput=e=>{S.q6.heute=e.target.value;save()};},
- valid:()=>{if(!(S.q6.a1.trim()||S.q6.a2.trim()))return 'Bitte schreib zumindest zu einer Person etwas.';if(!(S.q6.heute||'').trim())return 'Bitte schreib auch, was du heute schon gibst und was dir schwerfällt.';return '';}});
-
-add({id:'t3',render:()=>`
- <p class="eyebrow">Teil 3 von 3</p><h1>Vorbereitung auf den 25. Januar</h1>
- <div class="dark"><p class="eyebrow">Eine gemeinsame Arbeitsbasis</p>
- <p style="margin:0">Bisher laufen eure Absprachen vor allem über den Teams-Chat und den Montags-Call. Am 25. Januar bauen wir gemeinsam eine Übersicht in Teams: ein Ort, an dem ihr eure Themen, den Stand und eure Entscheidungen festhaltet und eure gemeinsamen Termine vorbereitet. Sie soll so schlank sein, dass ihr sie auch in vollen Wochen pflegt. Damit sie diesmal wirklich genutzt wird, möchte ich verstehen, was das bisher verhindert hat.</p></div>`});
-
-add({id:'q7',render:()=>`
- <p class="eyebrow">Frage 7</p>
- <h2>Was hält dich im Alltag davon ab, Stände und Absprachen schriftlich festzuhalten oder bei den anderen nachzulesen?</h2>
- <p class="hint">Kreuz alles an, was zutrifft.</p>
- ${Q7.map((t,i)=>`<label class="check ${S.q7.includes(i)?'on':''}"><input type="checkbox" data-i="${i}" ${S.q7.includes(i)?'checked':''}><span>${esc(t)}</span></label>`).join('')}
- <label class="f" for="and">Anderes</label><input type="text" id="and" value="${esc(S.q7andere)}">
- <h2 style="margin-top:28px">Wann würdest du realistisch hineinschauen?</h2>
- <p class="hint">Wähle eine Antwort.</p>
- ${Q7W.map((t,i)=>`<label class="check ${S.q7wann===i?'on':''}"><input type="radio" name="w" data-i="${i}" ${S.q7wann===i?'checked':''}><span>${esc(t)}</span></label>`).join('')}
- <p class="err" id="err"></p>`,
- bind:()=>{document.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;S.q7=c.checked?[...new Set([...S.q7,i])]:S.q7.filter(x=>x!==i);save();rerender();});
-  document.querySelectorAll('input[type=radio]').forEach(r=>r.onchange=()=>{S.q7wann=+r.dataset.i;save();rerender();});
-  $('and').oninput=e=>{S.q7andere=e.target.value;save()};},
- valid:()=>{if(!S.q7.length&&!S.q7andere.trim())return 'Bitte kreuz mindestens eine Hürde an oder schreib eine eigene.';if(S.q7wann===null)return 'Bitte wähle, wann du realistisch hineinschauen würdest.';return '';}});
-
-add({id:'q8',render:()=>`
- <p class="eyebrow">Frage 8</p>
- <h2>Welche Themen liegen 2027 bei dir auf dem Tisch?</h2>
- <div class="box"><p style="margin:0 0 8px"><b>Wozu diese Frage?</b></p>
- <p style="margin:0">Eine Übersicht nützt nur, wenn echte Themen drinstehen. Aus euren Antworten mache ich Themenkarten. Am 25. Januar legt ihr damit fest, was bis zum zweiten Termin Vorrang hat und wer es federführend treibt. Diese Themen werden die ersten Einträge in eurer neuen Übersicht.</p></div>
- <p style="margin:0 0 8px"><b>Auf welcher Flughöhe?</b></p>
- <ol class="num">
-  <li><span><b>Zu groß:</b> „Umsatz steigern“ oder „Digitalisierung“. Das sind Ziele, keine Vorhaben.</span></li>
-  <li><span><b>Passend:</b> „Jahresplanung mit einem großen Partner abschließen“, „Zuständigkeiten für Konferenzen und Events klären“, „Neues Reporting für die Teams einführen“. Ein Vorhaben mit greifbarem Ergebnis, das über mehrere Wochen läuft.</span></li>
-  <li><span><b>Zu klein:</b> „Präsentation für Dienstag fertig machen“. Das ist eine Aufgabe.</span></li>
- </ol>
- <p class="hint">Faustregel: Ein Thema passt, wenn ihr in drei Monaten sagen könnt, ob es erledigt ist. Ordne jedes Thema gleich einer der drei Spalten zu, bis zu drei pro Spalte.</p>
- ${Q8C.map((c,ci)=>`<div class="col card"><h3>${esc(c)}</h3>${[0,1,2].map(k=>`<input type="text" data-c="${ci}" data-k="${k}" value="${esc(S.q8[ci][k])}" placeholder="${k===0?esc(Q8P[ci]):'Thema '+(k+1)}" aria-label="${esc(c)}, Thema ${k+1}">`).join('')}</div>`).join('')}
- <p class="err" id="err"></p>`,
- bind:()=>document.querySelectorAll('input[data-c]').forEach(i=>i.oninput=()=>{S.q8[+i.dataset.c][+i.dataset.k]=i.value;save();}),
- valid:()=>S.q8.flat().some(t=>t.trim())?'':'Bitte nenne mindestens ein Thema.'});
-
-add({id:'q9',render:()=>`
- <p class="eyebrow">Frage 9</p>
- <h2>Wie viele Stunden pro Woche gehen bei dir ungefähr in Abstimmung zu dritt?</h2>
- <p class="hint">Meetings, Chat, Telefonate und Abstimmung über andere zusammen. Eine grobe Schätzung reicht.</p>
- <label class="f" for="h">Stunden pro Woche</label>
- <input type="number" id="h" min="0" max="60" step="0.5" inputmode="decimal" value="${esc(S.q9.stunden)}" style="max-width:160px">
- <label class="f">Davon sinnvoll investiert</label>
- <div class="card"><div class="rng"><input type="range" id="r" min="0" max="100" step="10" value="${S.q9.sinnvoll??50}" aria-label="Anteil sinnvoll in Prozent"><output id="ro" class="${S.q9.sinnvoll===null?'empty':''}">${S.q9.sinnvoll===null?'–':S.q9.sinnvoll+' %'}</output></div><div class="scale-l"><span>0 %</span><span>100 %</span></div></div>
- <p class="err" id="err"></p>`,
- bind:()=>{$('h').oninput=e=>{S.q9.stunden=e.target.value;save()};const r=$('r'),h=()=>{S.q9.sinnvoll=+r.value;$('ro').textContent=r.value+' %';$('ro').classList.remove('empty');save();};r.oninput=h;r.onchange=h;},
- valid:()=>{if(S.q9.stunden===''||isNaN(+S.q9.stunden))return 'Bitte trag eine Stundenzahl ein.';if(S.q9.sinnvoll===null)return 'Bitte schieb den Regler auf deinen Wert.';return '';}});
 
 add({id:'end',render:()=>S.sent?`
  <p class="eyebrow">Geschafft</p><h1>Danke dir.</h1>
@@ -342,8 +247,6 @@ function payload(){
  return {v:VERSION,name:S.name.trim(),q1:S.q1,q1_pole:sums,x_distanz_minus_naehe:sums.Distanz-sums.Naehe,y_wechsel_minus_dauer:sums.Wechsel-sums.Dauer,
   q2:Object.fromEntries(Q2.map((p,i)=>[p[0],S.q2[i]])),q3:S.q3,
   q4:Object.fromEntries(Q4.map((m,i)=>[m[0],S.q4[i]])),q4_wichtig:S.q4w.map(i=>Q4[i][0]),
-  q5:{art:S.q5.art===null?null:(S.q5.art===5&&(S.q5.artText||'').trim()?'Anderes: '+S.q5.artText.trim():Q5A[S.q5.art]),was:S.q5.was,anders:S.q5.anders.map(i=>Q5B[i]),anders_sonst:S.q5.andersText,oefter:S.q5.oefter},q6:{person1:S.q6.p1,braucht1:S.q6.a1,person2:S.q6.p2,braucht2:S.q6.a2,heute_schon_und_schwer:S.q6.heute||''},q7_huerden:S.q7.map(i=>Q7[i]),q7_andere:S.q7andere,q7_wann:Q7W[S.q7wann],
-  q8:Object.fromEntries(Q8C.map((c,i)=>[c,S.q8[i].filter(t=>t.trim())])),q9:{stunden:+S.q9.stunden,sinnvoll_prozent:S.q9.sinnvoll},
   gesendet:new Date().toISOString()};
 }
 async function submit(){
